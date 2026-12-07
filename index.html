@@ -99,6 +99,22 @@
   .card p{color:var(--muted);font-size:.95rem}
 
 
+
+  /* Produtos */
+  .products{
+    display:grid;grid-template-columns:1fr;gap:16px;
+  }
+  .product-card{display:flex;flex-direction:column}
+  .product-card h3{font-size:1.05rem;margin-bottom:8px;flex:1}
+  .product-card .price{color:var(--gold);font-weight:800;font-size:1.25rem;margin-bottom:14px}
+  .product-card .price .old-price{color:var(--muted);font-weight:600;font-size:.9rem;text-decoration:line-through;margin-right:8px}
+  .product-card .price.consult{font-size:1.1rem}
+  .btn-order{
+    display:inline-block;text-align:center;
+    background:var(--whatsapp);color:#062b14;text-decoration:none;
+    font-weight:700;padding:10px 18px;border-radius:999px;font-size:.95rem;
+  }
+
   /* Pix */
   .pix-box{
     background:var(--card);border:1px solid var(--gold);border-radius:14px;
@@ -151,12 +167,14 @@
 
   @media (min-width:640px){
     .services{grid-template-columns:1fr 1fr}
+    .products{grid-template-columns:1fr 1fr}
     .hero h1{font-size:2.6rem}
     .hero img{height:200px}
     .contact .links{flex-direction:row;justify-content:center}
   }
   @media (min-width:900px){
     .services{grid-template-columns:1fr 1fr 1fr}
+    .products{grid-template-columns:1fr 1fr 1fr}
   }
 </style>
 </head>
@@ -242,6 +260,227 @@
           </div>
           <h3>Computadores</h3>
           <p>Manutenção e conserto de computadores.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section id="produtos">
+    <div class="wrap">
+      <h2>Produtos</h2>
+      <p class="section-sub">Peça pelo WhatsApp e retire na loja.</p>
+      <div class="products">
+
+        <div class="card product-card">
+          <h3>Cabo P2 RCA Áudio e Vídeo 1,5m</h3>
+          <p class="price consult">Preço a consultar</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Cabo%20P2%20RCA%20%C3%81udio%20e%20V%C3%ADdeo%201%2C5m%20-%20Pre%C3%A7o%20a%20consultar" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Caixa de Som Bluetooth 3&quot; com Suporte de Celular</h3>
+          <p class="price">R$ 60,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Caixa%20de%20Som%20Bluetooth%203%22%20com%20Suporte%20de%20Celular%20-%20R%24%2060%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Controle Remoto Universal Smart TV</h3>
+          <p class="price">R$ 24,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Controle%20Remoto%20Universal%20Smart%20TV%20-%20R%24%2024%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Bateria Pilha 23A 12V</h3>
+          <p class="price">R$ 5,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Bateria%20Pilha%2023A%2012V%20-%20R%24%205%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Power Bank 12000mAh</h3>
+          <p class="price">R$ 90,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Power%20Bank%2012000mAh%20-%20R%24%2090%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>SSD Goline 120GB SATA 2.5&quot;</h3>
+          <p class="price"><span class="old-price">R$ 250,00</span>R$ 200,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20SSD%20Goline%20120GB%20SATA%202.5%22%20-%20R%24%20200%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Bateria CR2032 3V</h3>
+          <p class="price">R$ 5,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Bateria%20CR2032%203V%20-%20R%24%205%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Bateria 2016 3V</h3>
+          <p class="price">R$ 5,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Bateria%202016%203V%20-%20R%24%205%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Fonte TV Box 5V 2A Bivolt</h3>
+          <p class="price">R$ 20,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Fonte%20TV%20Box%205V%202A%20Bivolt%20-%20R%24%2020%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Copo Térmico 473ml com Tampa e Abridor</h3>
+          <p class="price">R$ 30,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Copo%20T%C3%A9rmico%20473ml%20com%20Tampa%20e%20Abridor%20-%20R%24%2030%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Fonte 9V 2.4A para Modem</h3>
+          <p class="price">R$ 25,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Fonte%209V%202.4A%20para%20Modem%20-%20R%24%2025%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Adaptador Wi-Fi USB 150Mbps</h3>
+          <p class="price">R$ 25,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Adaptador%20Wi-Fi%20USB%20150Mbps%20-%20R%24%2025%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Cola B7000 110ml</h3>
+          <p class="price">R$ 25,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Cola%20B7000%20110ml%20-%20R%24%2025%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Cabo USB-C para iPhone</h3>
+          <p class="price">R$ 60,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Cabo%20USB-C%20para%20iPhone%20-%20R%24%2060%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Fonte iPhone USB-C</h3>
+          <p class="price">R$ 80,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Fonte%20iPhone%20USB-C%20-%20R%24%2080%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Carregador Motorola USB-C</h3>
+          <p class="price">R$ 80,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Carregador%20Motorola%20USB-C%20-%20R%24%2080%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Carregador iPhone com Cabo</h3>
+          <p class="price">R$ 60,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Carregador%20iPhone%20com%20Cabo%20-%20R%24%2060%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Luminária Solar</h3>
+          <p class="price">R$ 40,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Lumin%C3%A1ria%20Solar%20-%20R%24%2040%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Mouse sem Fio</h3>
+          <p class="price">R$ 55,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Mouse%20sem%20Fio%20-%20R%24%2055%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Tomada USB</h3>
+          <p class="price">R$ 50,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Tomada%20USB%20-%20R%24%2050%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Adaptador USB-C para USB</h3>
+          <p class="price">R$ 20,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Adaptador%20USB-C%20para%20USB%20-%20R%24%2020%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Suporte Dobrável de Mesa</h3>
+          <p class="price">R$ 25,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Suporte%20Dobr%C3%A1vel%20de%20Mesa%20-%20R%24%2025%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Antena Wi-Fi USB</h3>
+          <p class="price">R$ 35,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Antena%20Wi-Fi%20USB%20-%20R%24%2035%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Adaptador HDMI para VGA</h3>
+          <p class="price">R$ 35,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Adaptador%20HDMI%20para%20VGA%20-%20R%24%2035%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Máquina de Cabelo Dragão</h3>
+          <p class="price">R$ 65,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20M%C3%A1quina%20de%20Cabelo%20Drag%C3%A3o%20-%20R%24%2065%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Filtro de Linha 6 Tomadas</h3>
+          <p class="price">R$ 45,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Filtro%20de%20Linha%206%20Tomadas%20-%20R%24%2045%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Kit Teclado + Mouse USB</h3>
+          <p class="price">R$ 147,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Kit%20Teclado%20%2B%20Mouse%20USB%20-%20R%24%20147%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Cabo de Força C-5 (Mickey)</h3>
+          <p class="price">R$ 24,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Cabo%20de%20For%C3%A7a%20C-5%20%28Mickey%29%20-%20R%24%2024%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Cabo de Força Tripolar</h3>
+          <p class="price">R$ 18,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Cabo%20de%20For%C3%A7a%20Tripolar%20-%20R%24%2018%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Filtro de Linha 5 Tomadas</h3>
+          <p class="price">R$ 45,50</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Filtro%20de%20Linha%205%20Tomadas%20-%20R%24%2045%2C50" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Carregador Universal Quick Charge 3.0 (6 dispositivos)</h3>
+          <p class="price">R$ 144,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Carregador%20Universal%20Quick%20Charge%203.0%20%286%20dispositivos%29%20-%20R%24%20144%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Teclado USB Preto</h3>
+          <p class="price">R$ 45,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Teclado%20USB%20Preto%20-%20R%24%2045%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Mouse USB Preto</h3>
+          <p class="price">R$ 25,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Mouse%20USB%20Preto%20-%20R%24%2025%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Fone de Ouvido com Microfone</h3>
+          <p class="price">R$ 22,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Fone%20de%20Ouvido%20com%20Microfone%20-%20R%24%2022%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+
+        <div class="card product-card">
+          <h3>Caixa de Som Bluetooth</h3>
+          <p class="price">R$ 115,00</p>
+          <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Caixa%20de%20Som%20Bluetooth%20-%20R%24%20115%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
         </div>
 
       </div>

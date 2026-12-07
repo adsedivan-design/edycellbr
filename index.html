@@ -98,6 +98,21 @@
   .card h3{font-size:1.1rem;margin-bottom:6px}
   .card p{color:var(--muted);font-size:.95rem}
 
+
+  /* Pix */
+  .pix-box{
+    background:var(--card);border:1px solid var(--gold);border-radius:14px;
+    padding:28px 24px;text-align:center;max-width:560px;margin:0 auto;
+  }
+  .pix-box p{color:var(--muted);margin-bottom:6px}
+  .pix-box strong{font-size:1.5rem;letter-spacing:1px;color:var(--gold)}
+  .pix-box button{
+    display:block;margin:18px auto 0;
+    background:var(--gold);color:#1a1400;border:none;cursor:pointer;
+    font-weight:800;padding:11px 26px;border-radius:999px;font-size:1rem;
+  }
+  .pix-box small{display:block;margin-top:12px;color:var(--muted);font-size:.9rem}
+
   /* Endereço */
   .address{
     background:var(--dark);
@@ -229,6 +244,20 @@
           <p>Manutenção e conserto de computadores.</p>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+
+  <section class="pix" id="pix">
+    <div class="wrap">
+      <h2>Pague com Pix</h2>
+      <p class="section-sub">Pague com Pix e envie o comprovante no WhatsApp.</p>
+      <div class="pix-box">
+        <p>Chave Pix (celular)</p>
+        <strong>(17) 99747-2315</strong>
+        <button type="button" onclick="navigator.clipboard.writeText('17997472315');this.textContent='Copiado!';">Copiar chave Pix</button>
+        <small>Depois do pagamento, manda o comprovante no WhatsApp.</small>
       </div>
     </div>
   </section>

@@ -271,7 +271,7 @@
     <div class="wrap">
       <h2>Produtos</h2>
       <p class="section-sub">Peça pelo WhatsApp e retire na loja.</p>
-      <div class="products">
+      <div class="products" id="products-grid">
 
         <div class="card product-card">
           <h3>Cabo P2 RCA Áudio e Vídeo 1,5m</h3>
@@ -538,5 +538,75 @@
   <p>Conserto rápido com garantia.</p>
 </footer>
 
+<script>
+/* Produtos lidos da planilha "Produtos - EDY CELL".
+   Edy edita a planilha no celular e o site atualiza sozinho.
+   Se a planilha não carregar, a lista que já está nesta página continua valendo. */
+(function(){
+  var CSV_URL = "https://docs.google.com/spreadsheets/d/146acCPdL7IIu21DCse0ylOGXC47eHPI9zS2RdV_0Ums/gviz/tq?tqx=out:csv&gid=0";
+  var WA = "5517997472315";
+  function parseCSV(text){
+    var rows = [], row = [], field = "", inQuotes = false;
+    for(var i = 0; i < text.length; i++){
+      var c = text[i];
+      if(inQuotes){
+        if(c === '"'){ if(text[i+1] === '"'){ field += '"'; i++; } else { inQuotes = false; } }
+        else { field += c; }
+      } else if(c === '"'){ inQuotes = true; }
+      else if(c === ','){ row.push(field); field = ""; }
+      else if(c === '\n' || c === '\r'){
+        if(c === '\r' && text[i+1] === '\n'){ i++; }
+        row.push(field); field = "";
+        if(row.length > 1 || row[0] !== ""){ rows.push(row); }
+        row = [];
+      }
+      else { field += c; }
+    }
+    if(field !== "" || row.length){ row.push(field); rows.push(row); }
+    return rows;
+  }
+  function esc(s){
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function normPrice(price){
+    price = (price || "").trim();
+    if(!price){ return "Preço a consultar"; }
+    if(/^[Rr]\$/.test(price)){ return price; }
+    if(/^\d+([.,]\d{1,2})?$/.test(price)){ return "R$ " + price; }
+    return price;
+  }
+  function render(rows){
+    var grid = document.getElementById("products-grid");
+    if(!grid || !rows.length){ return false; }
+    var html = "";
+    rows.forEach(function(r){
+      var name = (r[0] || "").trim();
+      if(!name){ return; }
+      var priceText = normPrice(r[1]);
+      var priceClass = priceText === "Preço a consultar" ? "price consult" : "price";
+      var msg = "Olá! Quero comprar: " + name + " - " + priceText;
+      html += '<div class="card product-card"><h3>' + esc(name) + '</h3>'
+        + '<p class="' + priceClass + '">' + esc(priceText) + '</p>'
+        + '<a class="btn-order" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Pedir no WhatsApp</a></div>';
+    });
+    if(!html){ return false; }
+    grid.innerHTML = html;
+    return true;
+  }
+  function load(){
+    if(typeof fetch !== "function"){ return; }
+    fetch(CSV_URL).then(function(res){
+      if(!res.ok){ throw new Error("HTTP " + res.status); }
+      return res.text();
+    }).then(function(text){
+      var rows = parseCSV(text);
+      if(rows.length && rows[0][0] && rows[0][0].trim().toLowerCase() === "nome"){ rows.shift(); }
+      render(rows);
+    }).catch(function(){ /* sem internet ou planilha fora: mantém a lista da página */ });
+  }
+  if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", load); }
+  else { load(); }
+})();
+</script>
+
 </body>
-</html>

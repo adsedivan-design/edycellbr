@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — EDY CELL BR</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{--gold:#d4af37;--black:#0a0a0a;--card:#1c1c1c;--border:#2c2c2c;--text:#f5f5f5;--muted:#b8b8b8;--whatsapp:#25d366;--danger:#ef4444}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--black);color:var(--text);line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:20px}
+  h1{font-size:1.5rem;text-align:center;margin:16px 0 4px}
+  h1 em{color:var(--gold);font-style:normal}
+  h2{font-size:1.2rem;margin:20px 0 12px}
+  h2::after{content:"";display:block;width:48px;height:3px;background:var(--gold);margin-top:8px;border-radius:2px}
+  .sub{text-align:center;color:var(--muted);margin-bottom:24px}
+  .box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px 20px;max-width:480px;margin:0 auto}
+  .box.wide{max-width:960px}
+  label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px}
+  input[type=text],input[type=password],input[type=number],select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--black);color:var(--text);font-size:1rem;font-family:inherit}
+  textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--black);color:var(--text);font-size:1rem;font-family:inherit;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--gold)}
+  input[type=color]{width:100%;height:44px;padding:2px;border-radius:10px;border:1px solid var(--border);background:var(--black);cursor:pointer}
+  .btn{display:block;width:100%;background:var(--gold);color:#1a1400;border:none;cursor:pointer;font-weight:800;padding:13px 18px;border-radius:999px;font-size:1rem;margin-top:18px}
+  .btn:disabled{background:#444;color:#999;cursor:not-allowed}
+  .btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold);margin-top:10px}
+  .btn.small{width:auto;display:inline-block;padding:8px 16px;font-size:.9rem;margin:4px 4px 0 0}
+  .btn.danger{background:none;border:1px solid var(--danger);color:var(--danger)}
+  .erro{color:var(--danger);font-weight:700;margin-top:12px;text-align:center}
+  .ok{color:var(--whatsapp);font-weight:700;margin-top:12px;text-align:center}
+  .dica{text-align:center;color:var(--muted);font-size:.9rem;margin-top:14px}
+  .dica b{color:var(--gold)}
+  .topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .topo h1{text-align:left;margin:0}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+  nav button{background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer;font-weight:700;padding:10px 16px;border-radius:999px;font-size:.95rem}
+  nav button.ativo{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+  .paletas{display:grid;grid-template-columns:1fr;gap:14px}
+  @media (min-width:640px){.paletas{grid-template-columns:1fr 1fr 1fr}}
+  .paleta{background:var(--black);border:2px solid var(--border);border-radius:14px;padding:16px;cursor:pointer}
+  .paleta.ativo{border-color:var(--gold)}
+  .paleta h3{font-size:1rem;margin-bottom:4px}
+  .paleta p{color:var(--muted);font-size:.85rem;margin-bottom:12px}
+  .amostras{display:flex;gap:6px}
+  .amostras span{flex:1;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.15)}
+  .cores-custom{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:8px}
+  table{width:100%;border-collapse:collapse}
+  table th{text-align:left;color:var(--muted);font-size:.85rem;padding:8px 6px;border-bottom:1px solid var(--border)}
+  table td{padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:middle}
+  table input{padding:8px 10px;font-size:.95rem}
+  .pedido{background:var(--black);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+  .pedido h3{font-size:1.05rem}
+  .pedido h3 span{color:var(--gold)}
+  .pedido p{color:var(--muted);font-size:.92rem;margin-top:4px}
+  .pedido p b{color:var(--text)}
+  .status-btns{margin-top:10px}
+  .status-btns button{background:var(--card);border:1px solid var(--border);color:var(--text);cursor:pointer;font-weight:700;padding:7px 12px;border-radius:999px;font-size:.85rem;margin:0 6px 6px 0}
+  .status-btns button.ativo{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+  .vazio{color:var(--muted);text-align:center;padding:20px 0}
+  .mini-foto{width:56px;height:56px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px;background:var(--black);border:1px solid var(--border)}
+  .sem-foto{width:56px;height:56px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--black);border:1px dashed var(--border);color:var(--muted);font-size:.75rem;text-align:center;margin-bottom:6px}
+  .cat-row{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+  .cat-row input{flex:1;min-width:140px}
+  .cat-count{color:var(--muted);font-size:.85rem;white-space:nowrap}
+  .check-linha{display:flex;gap:8px;align-items:center;font-weight:700;margin:12px 0 4px}
+  .check-linha input{width:auto}
+  .aviso{background:#2a2200;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;color:var(--text);font-size:.92rem;margin-bottom:16px}
+  footer{text-align:center;color:#888;font-size:.85rem;padding:28px 0}
+  footer a{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <div id="tela-login">
+    <h1>Admin <em>EDY CELL</em></h1>
+    <p class="sub">Área do lojista — só você entra aqui.</p>
+    <div class="box">
+      <label for="login-senha">Senha</label>
+      <input id="login-senha" type="password" placeholder="Digite a senha do admin" autocomplete="current-password">
+      <button class="btn" id="btn-entrar" type="button">Entrar</button>
+      <p class="erro" id="login-erro"></p>
+      <p class="dica" id="login-dica">Senha inicial: <b id="login-dica-senha"></b> — troque dentro do admin em “Senha”.</p>
+    </div>
+  </div>
+
+  <!-- TROCA DE SENHA OBRIGATÓRIA -->
+  <div id="tela-senha" style="display:none">
+    <h1>Troque a <em>senha</em></h1>
+    <p class="sub">Você ainda está com a senha inicial. Crie uma senha só sua.</p>
+    <div class="box">
+      <div class="aviso" id="aviso-offline" style="display:none">O Apps Script não respondeu: a senha nova vai ficar salva só neste aparelho até o Apps Script ser publicado.</div>
+      <label for="senha-atual">Senha atual</label>
+      <input id="senha-atual" type="password" placeholder="Senha atual">
+      <label for="senha-nova">Senha nova</label>
+      <input id="senha-nova" type="password" placeholder="Mínimo 6 caracteres">
+      <label for="senha-conf">Confirmar senha nova</label>
+      <input id="senha-conf" type="password" placeholder="Digite a senha nova de novo">
+      <button class="btn" id="btn-trocar-senha" type="button">Salvar nova senha</button>
+      <p class="erro" id="senha-erro"></p>
+      <p class="ok" id="senha-ok"></p>
+    </div>
+  </div>
+
+  <!-- PAINEL -->
+  <div id="painel" style="display:none">
+    <div class="topo">
+      <h1>Admin <em>EDY CELL</em></h1>
+      <button class="btn ghost small" id="btn-sair" type="button" style="width:auto;margin:0">Sair</button>
+    </div>
+    <p class="ok" id="msg" style="display:none"></p>
+    <nav>
+      <button type="button" data-aba="cores" class="ativo">Cores</button>
+      <button type="button" data-aba="produtos">Produtos</button>
+      <button type="button" data-aba="paginas">Páginas</button>
+      <button type="button" data-aba="pedidos">Pedidos</button>
+      <button type="button" data-aba="entrega">Entrega</button>
+      <button type="button" data-aba="configuracoes">Configurações</button>
+      <button type="button" data-aba="senha">Senha</button>
+    </nav>
+
+    <section id="aba-cores">
+      <h2>Cores do site</h2>
+      <p style="color:var(--muted)">Toque numa paleta e depois em “Aplicar cores”. A mudança aparece no site em poucos segundos.</p>
+      <div class="paletas" id="lista-paletas"></div>
+      <h2>Ou monte a sua</h2>
+      <div class="cores-custom">
+        <div><label for="cor-fundo">Fundo do site</label><input id="cor-fundo" type="color" value="#0a0a0a"></div>
+        <div><label for="cor-dourado">Dourado (preços e logo)</label><input id="cor-dourado" type="color" value="#d4af37"></div>
+        <div><label for="cor-destaque">Destaque (botões e títulos)</label><input id="cor-destaque" type="color" value="#d4af37"></div>
+        <div><label for="cor-texto">Texto</label><input id="cor-texto" type="color" value="#f5f5f5"></div>
+      </div>
+      <button class="btn" id="btn-aplicar-cores" type="button">Aplicar cores no site</button>
+    </section>
+
+    <section id="aba-produtos" style="display:none">
+      <h2>Produtos</h2>
+      <p style="color:var(--muted)">Mude nome, preço, estoque, categoria e foto. O preço pode ser “99,90” ou “R$ 99,90”. Para tirar um produto da loja, apague a linha.</p>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Foto</th><th>Nome</th><th>Preço</th><th>Estoque</th><th>Categoria</th><th></th></tr></thead>
+        <tbody id="tabela-produtos"></tbody>
+      </table>
+      </div>
+      <datalist id="lista-categorias"></datalist>
+      <button class="btn ghost" id="btn-add-produto" type="button">+ Adicionar produto</button>
+      <button class="btn" id="btn-salvar-produtos" type="button">Salvar produtos no site</button>
+
+      <h2>Categorias</h2>
+      <p style="color:var(--muted)">As categorias viram os botões de filtro da loja (Todos + cada categoria). Renomear muda em todos os produtos. Apagar joga os produtos para “Acessórios”.</p>
+      <div id="lista-categorias-gerenciar"></div>
+      <div class="cat-row">
+        <input id="nova-categoria" type="text" placeholder="Nome da nova categoria (ex.: Capinhas)">
+        <button type="button" class="btn small" id="btn-add-categoria">+ Criar categoria</button>
+      </div>
+      <p style="color:var(--muted);font-size:.9rem">Dica: para criar uma categoria, também dá para escrever o nome dela direto no campo “Categoria” de um produto e salvar.</p>
+    </section>
+
+    <section id="aba-paginas" style="display:none">
+      <h2>Páginas da loja</h2>
+      <p style="color:var(--muted)">Páginas simples dentro da loja (ex.: Sobre a loja, Garantia, Como comprar). Só as páginas marcadas como ativas aparecem no rodapé do site.</p>
+      <div id="lista-paginas"></div>
+      <button class="btn ghost" id="btn-add-pagina" type="button">+ Nova página</button>
+      <button class="btn" id="btn-salvar-paginas" type="button">Salvar páginas no site</button>
+    </section>
+
+    <section id="aba-pedidos" style="display:none">
+      <h2>Pedidos</h2>
+      <p style="color:var(--muted)">Pedidos feitos no site, do mais novo para o mais antigo. Toque no status para atualizar.</p>
+      <button class="btn ghost" id="btn-atualizar-pedidos" type="button">Atualizar lista</button>
+      <div id="lista-pedidos" style="margin-top:16px"></div>
+    </section>
+
+    <section id="aba-entrega" style="display:none">
+      <h2>Entrega</h2>
+      <label for="taxa-fern">Taxa de entrega em Fernandópolis (R$)</label>
+      <input id="taxa-fern" type="number" min="0" step="0.5" placeholder="0 = grátis">
+      <label for="taxa-correios">Taxa de envio via Correios (R$)</label>
+      <input id="taxa-correios" type="number" min="0" step="0.5" placeholder="Vazio = frete a combinar">
+      <p style="color:var(--muted);font-size:.9rem;margin-top:8px">Se deixar o campo dos Correios vazio, o site mostra “frete a combinar” e você confirma o valor com o cliente no WhatsApp.</p>
+      <button class="btn" id="btn-salvar-entrega" type="button">Salvar taxas de entrega</button>
+    </section>
+
+    <section id="aba-configuracoes" style="display:none">
+      <h2>Configurações da loja</h2>
+      <p style="color:var(--muted)">Esses dados aparecem no site (nome, WhatsApp, Pix, endereço) e o Pixel do Facebook conta as visitas.</p>
+      <label for="cfg-pixel">ID do Pixel da Meta</label>
+      <input id="cfg-pixel" type="text" inputmode="numeric" value="1392288865288514" placeholder="Ex.: 1392288865288514">
+      <p style="color:var(--muted);font-size:.9rem;margin-top:6px">O Pixel já vem preenchido (conjunto “EDYCELLBR”). Só mude se a Meta mandar outro ID.</p>
+      <label for="cfg-nome">Nome da loja</label>
+      <input id="cfg-nome" type="text" value="EDY CELL BR — Assistência Técnica">
+      <label for="cfg-whats">WhatsApp da loja (só números, com DDD e código do país)</label>
+      <input id="cfg-whats" type="text" inputmode="numeric" value="5517997472315" placeholder="Ex.: 5517997472315">
+      <label for="cfg-pix">Chave Pix</label>
+      <input id="cfg-pix" type="text" value="(17) 99747-2315" placeholder="Ex.: (17) 99747-2315">
+      <label for="cfg-endereco">Endereço da loja</label>
+      <input id="cfg-endereco" type="text" value="Av. Paulo Saravalli, 890A – Centro, Fernandópolis - SP">
+      <h3 style="margin-top:18px">Pagamento pela InfinitePay</h3>
+      <p style="color:var(--muted)">O cliente paga com Pix (taxa zero) ou cartão em até 12x na página segura da InfinitePay e volta para a loja.</p>
+      <label for="cfg-infinite-handle">Handle (InfiniteTag, sem o $)</label>
+      <input id="cfg-infinite-handle" type="text" value="" placeholder="Ex.: edycell">
+      <p style="color:var(--muted);font-size:.9rem;margin-top:6px">É o nome de usuário da conta InfinitePay, sem o cifrão. Se digitar com $, o admin tira sozinho.</p>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:6px">A chave de API (começa com inchk_) <b>não</b> vai aqui: ela fica nas Script Properties do Apps Script. Passos: na conta InfinitePay, abra <b>Checkout → Configurações</b> → ligue <b>Habilitar Checkout Integrado</b> → <b>API Keys</b> → criar chave → copiar (ela aparece uma vez só).</p>
+      <button class="btn ghost" id="btn-verificar-infinite" type="button">Verificar InfinitePay</button>
+      <p id="cfg-infinite-status" style="margin-top:8px"></p>
+      <button class="btn" id="btn-salvar-config" type="button">Salvar configurações</button>
+    </section>
+
+    <section id="aba-senha" style="display:none">
+      <h2>Senha do admin</h2>
+      <div class="box wide">
+        <label for="alt-atual">Senha atual</label>
+        <input id="alt-atual" type="password" placeholder="Senha atual">
+        <label for="alt-nova">Senha nova</label>
+        <input id="alt-nova" type="password" placeholder="Mínimo 6 caracteres">
+        <label for="alt-conf">Confirmar senha nova</label>
+        <input id="alt-conf" type="password" placeholder="Digite a senha nova de novo">
+        <button class="btn" id="btn-alt-senha" type="button">Salvar nova senha</button>
+        <p class="erro" id="alt-erro"></p>
+        <p class="ok" id="alt-ok"></p>
+      </div>
+    </section>
+  </div>
+
+  <footer><a href="index.html">← Voltar para a loja</a></footer>
+</div>
+
+<script>
+/* ===== Admin EDY CELL — configuração =====
+   TROQUE OS 3 VALORES ABAIXO ANTES DE PUBLICAR (veja loja-virtual/LEIA-ME-DEPLOY.md):
+   1) APPS_SCRIPT_URL: a URL do web app depois de implantar o Code.gs.
+   2) SENHA_PADRAO: a senha inicial do admin.
+   3) CHAVE_SECRETA: a mesma chave que está no Code.gs. */
+var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwAvVMpCdizoDwcpPmaTYL0n2uXHYav0pasjxmkrslZUGiJRax0AZzNiOtb9HcHKjji/exec";
+var SENHA_PADRAO = "6h2j3h9v";
+var CHAVE_SECRETA = "3BM9zxsWFFUSS5r7pKiTTZrsHDYPN2ZUwSuqDjst";
+
+var PALETAS = {
+  "1": {nome:"Preto e Dourado", desc:"A identidade atual da loja", cores:["#0a0a0a","#d4af37","#ffffff","#1c1c1c","#25d366"]},
+  "2": {nome:"Azul-marinho e Dourado", desc:"Elegante, combina com o guia", cores:["#0f172a","#d4af37","#f8fafc","#1e293b","#f59e0b"]},
+  "3": {nome:"Preto, Dourado e Laranja", desc:"Mais vivo, cara de tecnologia", cores:["#0a0a0a","#d4af37","#f97316","#ffffff","#1f2937"]}
+};
+var LOGADO = false, MODO_OFFLINE = false;
+var PALETA_SEL = "1", PRODUTOS = [], PEDIDOS = [], PAGINAS = [], CATEGORIAS_NOVAS = [], CONFIG_ATUAL = null;
+var STATUS_LISTA = ["Novo", "Preparando", "Enviado", "Entregue"];
+var PAGAMENTO_TXT = {pix:"Pix", dinheiro:"Dinheiro na entrega", cartao:"Cartão na entrega", infinitepay:"InfinitePay (Pix ou cartão)"};
+
+function $(id){ return document.getElementById(id); }
+function escAttr(s){ return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function gerarSlug(titulo){
+  var s = String(titulo || "").toLowerCase();
+  var mapa = {"á":"a","à":"a","ã":"a","â":"a","é":"e","ê":"e","í":"i","ó":"o","ô":"o","õ":"o","ú":"u","ç":"c"};
+  s = s.replace(/[áàãâéêíóôõúç]/g, function(c){ return mapa[c] || ""; });
+  s = s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return s || "pagina";
+}
+function mostrar(el, on){ if(el){ el.style.display = on ? "" : "none"; } }
+function msg(t, erro){
+  var m = $("msg");
+  m.textContent = t; m.className = erro ? "erro" : "ok"; mostrar(m, true);
+  setTimeout(function(){ mostrar(m, false); }, 5000);
+}
+function erroLogin(t){ $("login-erro").textContent = t; }
+function apiGet(acao){
+  return fetch(APPS_SCRIPT_URL + "?action=" + acao).then(function(r){ return r.json(); });
+}
+function apiPost(acao, dados){
+  dados = dados || {};
+  dados.action = acao;
+  dados.chave = CHAVE_SECRETA;
+  return fetch(APPS_SCRIPT_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(dados)}).then(function(r){ return r.json(); });
+}
+function temScript(){ return APPS_SCRIPT_URL.indexOf("http") === 0; }
+
+/* ---------- Login ---------- */
+function aposLogin(forcarTroca, offline){
+  LOGADO = true; MODO_OFFLINE = !!offline;
+  mostrar($("tela-login"), false);
+  if(forcarTroca){
+    mostrar($("aviso-offline"), offline);
+    mostrar($("tela-senha"), true);
+  } else {
+    mostrar($("painel"), true);
+    carregarTudo();
+  }
+}
+function entrarOffline(senha){
+  MODO_OFFLINE = true;
+  var local = null;
+  try{ local = localStorage.getItem("edycell_admin_senha"); }catch(e){}
+  var certa = local || SENHA_PADRAO;
+  if(senha === certa){ aposLogin(!local, true); }
+  else { erroLogin("Senha incorreta."); }
+}
+function entrar(){
+  var senha = $("login-senha").value;
+  if(!senha){ erroLogin("Digite a senha."); return; }
+  erroLogin("");
+  var btn = $("btn-entrar");
+  btn.disabled = true; btn.textContent = "Entrando...";
+  function fim(){ btn.disabled = false; btn.textContent = "Entrar"; }
+  if(temScript()){
+    apiPost("verificarSenha", {senha:senha}).then(function(r){
+      fim();
+      if(r && r.ok){ aposLogin(!!r.isDefault, false); }
+      else { erroLogin("Senha incorreta."); }
+    }).catch(function(){ fim(); entrarOffline(senha); });
+  } else { fim(); entrarOffline(senha); }
+}
+
+/* ---------- Troca de senha ---------- */
+function trocarSenha(campos){
+  var atual = $(campos.atual).value, nova = $(campos.nova).value, conf = $(campos.conf).value;
+  var elErro = $(campos.erro), elOk = $(campos.ok);
+  elErro.textContent = ""; elOk.textContent = "";
+  if(nova.length < 6){ elErro.textContent = "A senha nova precisa ter no mínimo 6 caracteres."; return; }
+  if(nova !== conf){ elErro.textContent = "A confirmação não é igual à senha nova."; return; }
+  if(MODO_OFFLINE){
+    var local = null;
+    try{ local = localStorage.getItem("edycell_admin_senha"); }catch(e){}
+    var certa = local || SENHA_PADRAO;
+    if(atual !== certa){ elErro.textContent = "Senha atual incorreta."; return; }
+    try{ localStorage.setItem("edycell_admin_senha", nova); }catch(e){}
+    elOk.textContent = "Senha trocada neste aparelho. Publique o Apps Script para valer em todo lugar.";
+    setTimeout(function(){ mostrar($("tela-senha"), false); mostrar($("painel"), true); carregarTudo(); }, 1200);
+    return;
+  }
+  apiPost("mudarSenha", {senha_atual:atual, senha_nova:nova}).then(function(r){
+    if(r && r.ok){
+      elOk.textContent = "Senha trocada!";
+      setTimeout(function(){ mostrar($("tela-senha"), false); mostrar($("painel"), true); carregarTudo(); }, 1000);
+    } else { elErro.textContent = (r && r.erro) || "Não consegui trocar a senha."; }
+  }).catch(function(){ elErro.textContent = "Sem conexão com o Apps Script. Tente de novo."; });
+}
+
+/* ---------- Abas ---------- */
+function mostrarAba(nome){
+  var botoes = document.querySelectorAll("nav button");
+  for(var i = 0; i < botoes.length; i++){ botoes[i].classList.toggle("ativo", botoes[i].getAttribute("data-aba") === nome); }
+  ["cores", "produtos", "paginas", "pedidos", "entrega", "configuracoes", "senha"].forEach(function(a){
+    mostrar($("aba-" + a), a === nome);
+  });
+  if(nome === "pedidos"){ carregarPedidos(); }
+  if(nome === "paginas"){ carregarPaginas(); }
+}
+
+/* ---------- Fotos (envio para o Google Drive) ---------- */
+function reduzirFoto(arquivo, pronto){
+  var leitor = new FileReader();
+  leitor.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var max = 800, w = img.width, h = img.height;
+      if(w > max || h > max){
+        var escala = Math.min(max / w, max / h);
+        w = Math.round(w * escala); h = Math.round(h * escala);
+      }
+      var canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+      pronto(canvas.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = function(){ pronto(null); };
+    img.src = leitor.result;
+  };
+  leitor.onerror = function(){ pronto(null); };
+  leitor.readAsDataURL(arquivo);
+}
+function enviarFoto(arquivo, nomeBase, pronto){
+  if(!temScript()){ msg("Publique o Apps Script para enviar fotos.", true); pronto(null); return; }
+  if(!arquivo){ pronto(null); return; }
+  reduzirFoto(arquivo, function(dataUrl){
+    if(!dataUrl){ msg("Não consegui ler essa foto. Tente outra imagem.", true); pronto(null); return; }
+    msg("Enviando foto, aguarde...");
+    apiPost("uploadFoto", {nome:nomeBase, imagem:dataUrl}).then(function(r){
+      if(r && r.ok && r.url){ msg("Foto enviada! Lembre de salvar para valer no site."); pronto(r.url); }
+      else { msg((r && r.erro) || "Não consegui enviar a foto.", true); pronto(null); }
+    }).catch(function(){ msg("Sem conexão com o Apps Script.", true); pronto(null); });
+  });
+}
+
+/* ---------- Cores ---------- */
+function renderPaletas(){
+  var el = $("lista-paletas");
+  var h = "";
+  for(var id in PALETAS){
+    var p = PALETAS[id];
+    h += '<div class="paleta' + (PALETA_SEL === id ? ' ativo' : '') + '" data-paleta="' + id + '">'
+      + '<h3>' + id + '. ' + p.nome + '</h3><p>' + p.desc + '</p><div class="amostras">';
+    for(var i = 0; i < p.cores.length; i++){ h += '<span style="background:' + p.cores[i] + '"></span>'; }
+    h += '</div></div>';
+  }
+  el.innerHTML = h;
+  var cards = el.querySelectorAll(".paleta");
+  for(var j = 0; j < cards.length; j++){
+    cards[j].addEventListener("click", function(){
+      PALETA_SEL = this.getAttribute("data-paleta");
+      var fundo = {"1":"#0a0a0a","2":"#0f172a","3":"#0a0a0a"}[PALETA_SEL];
+      var destaque = {"1":"#d4af37","2":"#f59e0b","3":"#f97316"}[PALETA_SEL];
+      $("cor-fundo").value = fundo;
+      $("cor-dourado").value = "#d4af37";
+      $("cor-destaque").value = destaque;
+      $("cor-texto").value = PALETA_SEL === "2" ? "#f8fafc" : "#f5f5f5";
+      renderPaletas();
+    });
+  }
+}
+function aplicarCores(){
+  var dados = {paleta_ativa:PALETA_SEL};
+  dados.cor_fundo = $("cor-fundo").value;
+  dados.cor_dourado = $("cor-dourado").value;
+  dados.cor_destaque = $("cor-destaque").value;
+  dados.cor_texto = $("cor-texto").value;
+  if(!temScript()){ msg("Publique o Apps Script para aplicar as cores no site.", true); return; }
+  apiPost("setConfig", {config:dados}).then(function(r){
+    if(r && r.ok){ msg("Cores aplicadas! O site atualiza em poucos segundos."); }
+    else { msg((r && r.erro) || "Não consegui aplicar as cores.", true); }
+  }).catch(function(){ msg("Sem conexão com o Apps Script.", true); });
+}
+
+/* ---------- Produtos ---------- */
+function renderProdutos(){
+  var el = $("tabela-produtos");
+  var h = "";
+  for(var i = 0; i < PRODUTOS.length; i++){
+    var p = PRODUTOS[i];
+    var fotoHtml = p.foto
+      ? '<img class="mini-foto" src="' + escAttr(p.foto) + '" alt="Foto do produto">'
+      : '<div class="sem-foto">Sem foto</div>';
+    h += '<tr>'
+      + '<td>' + fotoHtml
+      + '<label class="btn small" style="margin:0">Trocar foto<input type="file" accept="image/*" style="display:none" data-foto-i="' + i + '"></label>'
+      + (p.foto ? '<button type="button" class="btn danger small" data-foto-remover="' + i + '">Remover</button>' : '')
+      + '</td>'
+      + '<td><input type="text" data-i="' + i + '" data-f="nome" value="' + escAttr(p.nome) + '"></td>'
+      + '<td><input type="text" data-i="' + i + '" data-f="preco" value="' + escAttr(p.preco) + '" style="width:110px"></td>'
+      + '<td><input type="number" min="0" data-i="' + i + '" data-f="estoque" value="' + (p.estoque === null || p.estoque === undefined ? "" : p.estoque) + '" style="width:80px"></td>'
+      + '<td><input type="text" list="lista-categorias" data-i="' + i + '" data-f="categoria" value="' + escAttr(p.categoria || "Acessórios") + '" style="width:130px" placeholder="Acessórios"></td>'
+      + '<td><button type="button" class="btn danger small" data-del="' + i + '">Apagar</button></td></tr>';
+  }
+  el.innerHTML = h || '<tr><td colspan="6" class="vazio">Nenhum produto. Toque em “Adicionar produto”.</td></tr>';
+  var inputs = el.querySelectorAll("input[type=text], input[type=number]");
+  for(var j = 0; j < inputs.length; j++){
+    inputs[j].addEventListener("input", function(){
+      var k = parseInt(this.getAttribute("data-i"), 10), f = this.getAttribute("data-f");
+      PRODUTOS[k][f] = this.value;
+      if(f === "categoria"){ renderCategorias(); }
+    });
+  }
+  var dels = el.querySelectorAll("[data-del]");
+  for(var d = 0; d < dels.length; d++){
+    dels[d].addEventListener("click", function(){
+      PRODUTOS.splice(parseInt(this.getAttribute("data-del"), 10), 1);
+      renderProdutos(); renderCategorias();
+    });
+  }
+  var fotos = el.querySelectorAll("[data-foto-i]");
+  for(var f = 0; f < fotos.length; f++){
+    fotos[f].addEventListener("change", function(){
+      var k = parseInt(this.getAttribute("data-foto-i"), 10);
+      var arquivo = this.files && this.files[0];
+      var nomeBase = (PRODUTOS[k] && PRODUTOS[k].nome) || "produto";
+      enviarFoto(arquivo, nomeBase, function(url){
+        if(url){ PRODUTOS[k].foto = url; renderProdutos(); }
+      });
+    });
+  }
+  var rems = el.querySelectorAll("[data-foto-remover]");
+  for(var r = 0; r < rems.length; r++){
+    rems[r].addEventListener("click", function(){
+      var k = parseInt(this.getAttribute("data-foto-remover"), 10);
+      PRODUTOS[k].foto = "";
+      renderProdutos();
+      msg("Foto removida. Salve os produtos para voltar a foto antiga do site.");
+    });
+  }
+  renderCategorias();
+}
+function categoriasDisponiveis(){
+  var lista = [], vistos = {};
+  for(var i = 0; i < PRODUTOS.length; i++){
+    var c = String(PRODUTOS[i].categoria || "Acessórios").trim() || "Acessórios";
+    if(!vistos[c]){ vistos[c] = true; lista.push(c); }
+  }
+  for(var j = 0; j < CATEGORIAS_NOVAS.length; j++){
+    if(!vistos[CATEGORIAS_NOVAS[j]]){ vistos[CATEGORIAS_NOVAS[j]] = true; lista.push(CATEGORIAS_NOVAS[j]); }
+  }
+  return lista;
+}
+function renderCategorias(){
+  var dl = $("lista-categorias");
+  var cats = categoriasDisponiveis();
+  var h = "";
+  for(var i = 0; i < cats.length; i++){ h += '<option value="' + escAttr(cats[i]) + '">'; }
+  dl.innerHTML = h;
+  var el = $("lista-categorias-gerenciar");
+  if(!el){ return; }
+  var h2 = "";
+  for(var k = 0; k < cats.length; k++){
+    var n = 0;
+    for(var j = 0; j < PRODUTOS.length; j++){
+      if(String(PRODUTOS[j].categoria || "Acessórios").trim() === cats[k]){ n++; }
+    }
+    h2 += '<div class="cat-row"><input type="text" value="' + escAttr(cats[k]) + '" data-cat-nome="' + escAttr(cats[k]) + '">'
+      + '<span class="cat-count">' + n + (n === 1 ? " produto" : " produtos") + '</span>'
+      + '<button type="button" class="btn small" data-cat-renomear="' + escAttr(cats[k]) + '">Renomear</button>'
+      + '<button type="button" class="btn danger small" data-cat-apagar="' + escAttr(cats[k]) + '">Apagar</button></div>';
+  }
+  el.innerHTML = h2 || '<p class="vazio">Nenhuma categoria ainda.</p>';
+  var rens = el.querySelectorAll("[data-cat-renomear]");
+  for(var r = 0; r < rens.length; r++){
+    rens[r].addEventListener("click", function(){
+      var antiga = this.getAttribute("data-cat-renomear");
+      var input = el.querySelector('[data-cat-nome="' + antiga.replace(/"/g, '\\"') + '"]');
+      var nova = input ? input.value.trim() : "";
+      if(!nova || nova === antiga){ return; }
+      for(var i = 0; i < PRODUTOS.length; i++){
+        if(String(PRODUTOS[i].categoria || "Acessórios").trim() === antiga){ PRODUTOS[i].categoria = nova; }
+      }
+      var idx = CATEGORIAS_NOVAS.indexOf(antiga);
+      if(idx !== -1){ CATEGORIAS_NOVAS[idx] = nova; }
+      renderProdutos();
+      msg("Categoria renomeada para “" + nova + "”. Salve os produtos para valer no site.");
+    });
+  }
+  var dels = el.querySelectorAll("[data-cat-apagar]");
+  for(var d = 0; d < dels.length; d++){
+    dels[d].addEventListener("click", function(){
+      var cat = this.getAttribute("data-cat-apagar");
+      var n = 0;
+      for(var i = 0; i < PRODUTOS.length; i++){
+        if(String(PRODUTOS[i].categoria || "Acessórios").trim() === cat){ n++; }
+      }
+      if(n > 0 && !confirm("Apagar a categoria “" + cat + "”? Os " + n + (n === 1 ? " produto vai" : " produtos vão") + " para “Acessórios”. Depois salve os produtos.")){ return; }
+      for(var i2 = 0; i2 < PRODUTOS.length; i2++){
+        if(String(PRODUTOS[i2].categoria || "Acessórios").trim() === cat){ PRODUTOS[i2].categoria = "Acessórios"; }
+      }
+      var idx = CATEGORIAS_NOVAS.indexOf(cat);
+      if(idx !== -1){ CATEGORIAS_NOVAS.splice(idx, 1); }
+      renderProdutos();
+      msg("Categoria apagada. Salve os produtos para valer no site.");
+    });
+  }
+}
+function carregarProdutos(){
+  if(!temScript()){ $("tabela-produtos").innerHTML = '<tr><td colspan="6" class="vazio">Publique o Apps Script para carregar os produtos.</td></tr>'; return; }
+  apiGet("getProducts").then(function(r){
+    if(r && r.ok){
+      PRODUTOS = (r.products || []).map(function(p){
+        return {nome:p.nome || "", preco:p.preco || "", estoque:(p.estoque === null || p.estoque === undefined) ? null : p.estoque, categoria:p.categoria || "Acessórios", foto:p.foto || ""};
+      });
+      renderProdutos();
+    }
+    else { msg("Não consegui carregar os produtos.", true); }
+  }).catch(function(){ msg("Sem conexão com o Apps Script.", true); });
+}
+function salvarProdutos(){
+  var lista = [];
+  for(var i = 0; i < PRODUTOS.length; i++){
+    var p = PRODUTOS[i];
+    if(!p.nome || !String(p.nome).trim()){ continue; }
+    var est = (p.estoque === "" || p.estoque === null || p.estoque === undefined) ? null : parseInt(p.estoque, 10);
+    lista.push({nome:String(p.nome).trim(), preco:String(p.preco || "").trim(), estoque:isNaN(est) ? null : est, categoria:String(p.categoria || "Acessórios").trim() || "Acessórios", foto:String(p.foto || "").trim()});
+  }
+  if(!lista.length){ msg("Adicione ao menos um produto com nome.", true); return; }
+  apiPost("saveProducts", {products:lista}).then(function(r){
+    if(r && r.ok){ msg("Produtos salvos! O site atualiza em poucos segundos."); PRODUTOS = lista; renderProdutos(); }
+    else { msg((r && r.erro) || "Não consegui salvar os produtos.", true); }
+  }).catch(function(){ msg("Sem conexão com o Apps Script.", true); });
+}
+
+/* ---------- Pedidos ---------- */
+function renderPedidos(){
+  var el = $("lista-pedidos");
+  if(!PEDIDOS.length){ el.innerHTML = '<p class="vazio">Nenhum pedido ainda.</p>'; return; }
+  var h = "";
+  for(var i = 0; i < PEDIDOS.length; i++){
+    var p = PEDIDOS[i];
+    h += '<div class="pedido"><h3>Pedido <span>' + (p.numero || "") + '</span> — ' + (p.status || "Novo") + '</h3>'
+      + '<p><b>' + (p.cliente || "") + '</b> — ' + (p.telefone || "") + '</p>'
+      + '<p>' + (p.data || "") + '</p>'
+      + '<p>' + (p.itens || "") + '</p>'
+      + '<p><b>Total: ' + (p.total || "") + '</b> (' + (PAGAMENTO_TXT[p.pagamento] || p.pagamento || "") + ') — ' + (p.entrega || "") + '</p>'
+      + (p.infinitepay ? '<p>InfinitePay: ' + p.infinitepay + '</p>' : '')
+      + (p.endereco ? '<p>' + p.endereco + '</p>' : '')
+      + '<div class="status-btns">';
+    for(var s = 0; s < STATUS_LISTA.length; s++){
+      h += '<button type="button" data-numero="' + (p.numero || "") + '" data-status="' + STATUS_LISTA[s] + '" class="' + ((p.status === STATUS_LISTA[s]) ? "ativo" : "") + '">' + STATUS_LISTA[s] + '</button>';
+    }
+    h += '</div></div>';
+  }
+  el.innerHTML = h;
+  var btns = el.querySelectorAll("[data-status]");
+  for(var j = 0; j < btns.length; j++){
+    btns[j].addEventListener("click", function(){
+      var numero = this.getAttribute("data-numero"), status = this.getAttribute("data-status");
+      apiPost("setOrderStatus", {numero:numero, status:status}).then(function(r){
+        if(r && r.ok){ msg("Pedido " + numero + " agora está: " + status); carregarPedidos(); }
+        else { msg((r && r.erro) || "Não consegui mudar o status.", true); }
+      }).catch(function(){ msg("Sem conexão com o Apps Script.", true); });
+    });
+  }
+}
+function carregarPedidos(){
+  if(!temScript()){ $("lista-pedidos").innerHTML = '<p class="vazio">Publique o Apps Script para ver os pedidos.</p>'; return; }
+  apiPost("getOrders", {}).then(function(r){
+    if(r && r.ok){ PEDIDOS = r.orders || []; renderPedidos(); }
+    else { msg("Não consegui carregar os pedidos.", true); }
+  }).catch(function(){ msg("Sem conexão com o Apps Script.", true); });
+}
+
+/* ---------- Entrega ---------- */
+function salvarEntrega(){
+  var fern = $("taxa-fern").value, corr = $("taxa-correios").value;
+  var cfg = {taxa_entrega_fernandopolis: fern === "" ? 0 : parseFloat(fern)};
+  cfg.taxa_correios = corr === "" ? "" : parseFloat(corr);
+  if(!temScript()){ msg("Publique o Apps Script para salvar as taxas.", true); return; }
+  apiPost("setConfig", {config:cfg}).then(function(r){
+    if(r && r.ok){ msg("Taxas salvas!"); }
+    else { msg((r && r.erro) || "Não consegui salvar as taxas.", true); }
+  }).catch(function(){ msg("Sem conexão com o Apps Script.", true); });
+}
+
+/* ---------- Páginas da loja ---------- */
+function carregarPaginas(){
+  if(!temScript()){ $("lista-paginas").innerHTML = '<p class="vazio">Publique o Apps Script para gerenciar as páginas.</p>'; return; }
+  apiPost("getPagesAdmin", {}).then(function(r){
+    if(r && r.ok){ PAGINAS = r.pages || []; renderPaginas(); }
+    else { msg("Não consegui carregar as páginas.", true); }
+  }).catch(function(){ msg("Sem conexão com o Apps Script.", true); });
+}
+function renderPaginas(){
+  var el = $("lista-paginas");
+  if(!PAGINAS.length){ el.innerHTML = '<p class="vazio">Nenhuma página ainda. Toque em “Nova página”.</p>'; return; }
+  var h = "";
+  for(var i = 0; i < PAGINAS.length; i++){
+    var pg = PAGINAS[i];
+    h += '<div class="pedido">'
+      + '<label>Título da página</label><input type="text" data-pg="' + i + '" data-f="titulo" value="' + escAttr(pg.titulo) + '">'
+      + '<label>Endereço (slug) — o link da página</label><input type="text" data-pg="' + i + '" data-f="slug" value="' + escAttr(pg.slug) + '" placeholder="ex.: sobre-a-loja">'
+      + '<label class="check-linha"><input type="checkbox" data-pg="' + i + '" data-f="ativa"' + (pg.ativa ? " checked" : "") + '> Página ativa (aparece no rodapé da loja)</label>'
+      + '<label>Texto da página</label><textarea data-pg="' + i + '" data-f="conteudo" rows="5" placeholder="Escreva o texto. Cada linha vira um parágrafo.">' + escAttr(pg.conteudo) + '</textarea>'
+      + '<div style="margin-top:10px">' + (pg.foto ? '<img src="' + escAttr(pg.foto) + '" style="max-width:120px;border-radius:8px;display:block;margin-bottom:8px">' : '')
+      + '<label class="btn small" style="margin:0">Trocar foto da página<input type="file" accept="image/*" style="display:none" data-foto-pg="' + i + '"></label>'
+      + (pg.foto ? ' <button type="button" class="btn danger small" data-foto-pg-remover="' + i + '">Remover foto</button>' : '')
+      + '</div>'
+      + '<p style="color:var(--muted);font-size:.9rem;margin-top:8px">Link da página: <b>edycellbr.com.br/#pagina/' + escAttr(pg.slug || gerarSlug(pg.titulo)) + '</b></p>'
+      + '<button type="button" class="btn danger small" data-pg-del="' + i + '">Apagar página</button>'
+      + '</div>';
+  }
+  el.innerHTML = h;
+  var inputs = el.querySelectorAll("input[type=text], textarea");
+  for(var j = 0; j < inputs.length; j++){
+    inputs[j].addEventListener("input", function(){
+      var k = parseInt(this.getAttribute("data-pg"), 10), f = this.getAttribute("data-f");
+      PAGINAS[k][f] = this.value;
+      if(f === "titulo" && !PAGINAS[k].slug){ PAGINAS[k].slug = gerarSlug(this.value); }
+    });
+  }
+  var checks = el.querySelectorAll("input[type=checkbox]");
+  for(var c = 0; c < checks.length; c++){
+    checks[c].addEventListener("change", function(){
+      PAGINAS[parseInt(this.getAttribute("data-pg"), 10)].ativa = this.checked;
+    });
+  }
+  var fotos = el.querySelectorAll("[data-foto-pg]");
+  for(var f = 0; f < fotos.length; f++){
+    fotos[f].addEventListener("change", function(){
+      var k = parseInt(this.getAttribute("data-foto-pg"), 10);
+      var arquivo = this.files && this.files[0];
+      enviarFoto(arquivo, PAGINAS[k].titulo || "pagina", function(url){
+        if(url){ PAGINAS[k].foto = url; renderPaginas(); }
+      });
+    });
+  }
+  var rems = el.querySelectorAll("[data-foto-pg-remover]");
+  for(var r = 0; r < rems.length; r++){
+    rems[r].addEventListener("click", function(){
+      PAGINAS[parseInt(this.getAttribute("data-foto-pg-remover"), 10)].foto = "";
+      renderPaginas();
+    });
+  }
+  var dels = el.querySelectorAll("[data-pg-del]");
+  for(var d = 0; d < dels.length; d++){
+    dels[d].addEventListener("click", function(){
+      PAGINAS.splice(parseInt(this.getAttribute("data-pg-del"), 10), 1);
+      renderPaginas();
+    });
+  }
+}
+function salvarPaginas(){
+  var lista = [];
+  for(var i = 0; i < PAGINAS.length; i++){
+    var pg = PAGINAS[i];
+    if(!pg.titulo || !String(pg.titulo).trim()){ continue; }
+    lista.push({titulo:String(pg.titulo).trim(), slug:String(pg.slug || gerarSlug(pg.titulo)).trim(), conteudo:String(pg.conteudo || ""), foto:String(pg.foto || "").trim(), ativa:!!pg.ativa});
+  }
+  if(!temScript()){ msg("Publique o Apps Script para salvar as páginas.", true); return; }
+  apiPost("savePages", {pages:lista}).then(function(r){
+    if(r && r.ok){ msg("Páginas salvas! O rodapé do site atualiza em poucos segundos."); PAGINAS = lista; renderPaginas(); }
+    else { msg((r && r.erro) || "Não consegui salvar as páginas.", true); }
+  }).catch(function(){ msg("Sem conexão com o Apps Script.", true); });
+}
+
+/* ---------- Configurações ---------- */
+function preencherConfiguracoes(){
+  var c = CONFIG_ATUAL;
+  if(!c){ return; }
+  if(c.pixel_id){ $("cfg-pixel").value = c.pixel_id; }
+  if("infinite_handle" in c){ $("cfg-infinite-handle").value = c.infinite_handle || ""; }
+  if(c.loja){
+    if(c.loja.nome){ $("cfg-nome").value = c.loja.nome; }
+    if(c.loja.whatsapp){ $("cfg-whats").value = c.loja.whatsapp; }
+    if(c.loja.pix){ $("cfg-pix").value = c.loja.pix; }
+    if(c.loja.endereco){ $("cfg-endereco").value = c.loja.endereco; }
+  }
+}
+function salvarConfiguracoes(){
+  var pix = $("cfg-pixel").value.trim();
+  if(pix && !/^\d{10,20}$/.test(pix)){ msg("O ID do Pixel tem que ter só números.", true); return; }
+  var handleInf = $("cfg-infinite-handle").value.trim().replace(/^\$/, "").replace(/\s+/g, "").toLowerCase();
+  if(handleInf && !/^[a-z0-9_.\-]{3,32}$/.test(handleInf)){ msg("O handle da InfinitePay está inválido. Use sua InfiniteTag sem o $ (só letras, números e _).", true); return; }
+  var cfg = {
+    infinite_handle: handleInf,
+    pixel_id: pix || "1392288865288514",
+    nome_loja: $("cfg-nome").value.trim(),
+    whatsapp_numero: $("cfg-whats").value.replace(/\D/g, ""),
+    chave_pix: $("cfg-pix").value.trim(),
+    endereco: $("cfg-endereco").value.trim()
+  };
+  if(!temScript()){ msg("Publique o Apps Script para salvar as configurações.", true); return; }
+  apiPost("setConfig", {config:cfg}).then(function(r){
+    if(r && r.ok){ CONFIG_ATUAL = r; preencherConfiguracoes(); msg("Configurações salvas!"); }
+    else { msg((r && r.erro) || "Não consegui salvar as configurações.", true); }
+  }).catch(function(){ msg("Sem conexão com o Apps Script.", true); });
+}
+
+/* ---------- InfinitePay ---------- */
+function verificarInfinitePay(){
+  var el = $("cfg-infinite-status");
+  if(!temScript()){ el.textContent = "Publique o Apps Script para verificar."; return; }
+  el.textContent = "Verificando...";
+  apiGet("infiniteStatus&chave=" + encodeURIComponent(CHAVE_SECRETA)).then(function(r){
+    if(r && r.ok){
+      el.textContent = r.configurado
+        ? "InfinitePay configurada: handle e chave prontos. O cliente já pode pagar pelo site."
+        : ("InfinitePay incompleta — " + (!r.handle_configurado ? "falta o handle. " : "") + (!r.chave_configurada ? "falta a chave de API nas Script Properties (INFINITE_API_KEY)." : ""));
+    } else { el.textContent = "Não consegui verificar. " + ((r && r.erro) || ""); }
+  }).catch(function(){ el.textContent = "Sem conexão com o Apps Script."; });
+}
+
+/* ---------- Inicialização ---------- */
+function carregarTudo(){
+  if(!temScript()){ renderPaletas(); renderProdutos(); renderPedidos(); return; }
+  apiGet("getConfig").then(function(r){
+    if(r && r.ok){
+      CONFIG_ATUAL = r;
+      PALETA_SEL = r.paleta_ativa || "1";
+      if(r.cores){
+        $("cor-fundo").value = r.cores.fundo || "#0a0a0a";
+        $("cor-dourado").value = r.cores.dourado || "#d4af37";
+        $("cor-destaque").value = r.cores.destaque || "#d4af37";
+        $("cor-texto").value = r.cores.texto || "#f5f5f5";
+      }
+      if(typeof r.taxa_entrega_fernandopolis === "number"){ $("taxa-fern").value = r.taxa_entrega_fernandopolis; }
+      if(typeof r.taxa_correios === "number"){ $("taxa-correios").value = r.taxa_correios; }
+      if(r.senha_alterada){ mostrar($("login-dica"), false); }
+      preencherConfiguracoes();
+      verificarInfinitePay();
+    }
+  }).catch(function(){});
+  renderPaletas();
+  carregarProdutos();
+  carregarPedidos();
+  carregarPaginas();
+}
+
+$("btn-entrar").addEventListener("click", entrar);
+$("login-senha").addEventListener("keydown", function(e){ if(e.key === "Enter"){ entrar(); } });
+$("btn-sair").addEventListener("click", function(){ location.reload(); });
+$("btn-trocar-senha").addEventListener("click", function(){
+  trocarSenha({atual:"senha-atual", nova:"senha-nova", conf:"senha-conf", erro:"senha-erro", ok:"senha-ok"});
+});
+$("btn-alt-senha").addEventListener("click", function(){
+  trocarSenha({atual:"alt-atual", nova:"alt-nova", conf:"alt-conf", erro:"alt-erro", ok:"alt-ok"});
+});
+var navBtns = document.querySelectorAll("nav button");
+for(var n = 0; n < navBtns.length; n++){
+  navBtns[n].addEventListener("click", function(){ mostrarAba(this.getAttribute("data-aba")); });
+}
+$("btn-aplicar-cores").addEventListener("click", aplicarCores);
+["cor-fundo", "cor-dourado", "cor-destaque", "cor-texto"].forEach(function(id){
+  $(id).addEventListener("input", function(){ PALETA_SEL = "custom"; renderPaletas(); });
+});
+$("btn-add-produto").addEventListener("click", function(){ PRODUTOS.push({nome:"", preco:"", estoque:null, categoria:"Acessórios", foto:""}); renderProdutos(); });
+$("btn-salvar-produtos").addEventListener("click", salvarProdutos);
+$("btn-add-categoria").addEventListener("click", function(){
+  var nome = $("nova-categoria").value.trim();
+  if(!nome){ msg("Escreva o nome da categoria.", true); return; }
+  if(categoriasDisponiveis().indexOf(nome) !== -1){ msg("Essa categoria já existe.", true); return; }
+  CATEGORIAS_NOVAS.push(nome);
+  $("nova-categoria").value = "";
+  renderCategorias();
+  msg("Categoria “" + nome + "” criada. Agora escolha ela no campo Categoria de um produto e salve.");
+});
+$("btn-add-pagina").addEventListener("click", function(){ PAGINAS.push({titulo:"", slug:"", conteudo:"", foto:"", ativa:true}); renderPaginas(); });
+$("btn-salvar-paginas").addEventListener("click", salvarPaginas);
+$("btn-salvar-config").addEventListener("click", salvarConfiguracoes);
+$("btn-verificar-infinite").addEventListener("click", verificarInfinitePay);
+$("btn-atualizar-pedidos").addEventListener("click", carregarPedidos);
+$("btn-salvar-entrega").addEventListener("click", salvarEntrega);
+
+/* Dica da senha inicial (some depois que a senha for trocada). */
+$("login-dica-senha").textContent = SENHA_PADRAO;
+if(temScript()){
+  apiGet("getConfig").then(function(r){
+    if(r && r.ok && r.senha_alterada){ mostrar($("login-dica"), false); }
+  }).catch(function(){});
+}
+renderPaletas();
+</script>
+</body>
+</html>

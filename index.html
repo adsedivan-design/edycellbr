@@ -961,13 +961,13 @@ iniciarPixel();
       <div class="co-field"><label>Como quer receber?</label>
         <div class="co-radio" id="co-entrega">
           <label><input type="radio" name="co-entrega" value="retirada" checked><span>Retirada na loja — grátis<small id="co-endereco-loja">Av. Paulo Saravalli, 890A – Centro, Fernandópolis</small></span></label>
-          <label><input type="radio" name="co-entrega" value="entrega"><span>Entrega em Fernandópolis<small id="co-frete-fern-texto">Frete: Grátis</small></span></label>
+          <label><input type="radio" name="co-entrega" value="entrega"><span>Entrega em Fernandópolis<small id="co-frete-fern-texto">Frete por bairro: R$ 6,00 a R$ 20,00</small></span></label>
           <label><input type="radio" name="co-entrega" value="correios"><span>Envio via Correios — outras cidades<small>Frete a combinar: a loja confirma o valor no WhatsApp</small></span></label>
         </div>
       </div>
       <div id="co-endereco" style="display:none">
         <div class="co-field"><label for="co-rua">Rua e número</label><input id="co-rua" type="text" placeholder="Ex.: Rua São Paulo, 123" autocomplete="street-address"></div>
-        <div class="co-field"><label for="co-bairro">Bairro</label><input id="co-bairro" type="text" placeholder="Ex.: Centro"></div>
+        <div class="co-field"><label for="co-bairro">Bairro</label><input id="co-bairro" type="text" placeholder="Ex.: Centro" list="bairros-fernandopolis"><datalist id="bairros-fernandopolis"><option value="Centro (R$ 6,00)"></option><option value="Boa Vista (R$ 6,00)"></option><option value="Coester (R$ 6,00)"></option><option value="Vila Aparecida (R$ 6,00)"></option><option value="Brasilândia (R$ 7,00)"></option><option value="Higienópolis (R$ 7,00)"></option><option value="Jardim Santa Rita (R$ 7,00)"></option><option value="Jardim Paulista (R$ 7,00)"></option><option value="Conjuntos Habitacionais Próximos (R$ 7,00)"></option><option value="Jardim Paraíso (R$ 8,00)"></option><option value="Jardim América (R$ 8,00)"></option><option value="Jardim Araguaia (R$ 8,00)"></option><option value="Parque Universitário (R$ 9,00)"></option><option value="Terra Verde (R$ 9,00)"></option><option value="Residencial São Paulo (R$ 10,00)"></option><option value="Residenciais Distantes / Periferia (R$ 10,00)"></option><option value="Chácaras Próximas (R$ 15,00)"></option><option value="Condomínios Afastados (R$ 15,00)"></option><option value="Área Rural / Sítios (R$ 20,00)"></option></datalist><small id="co-taxa-bairro" style="color:var(--muted);font-weight:400">Digite o bairro para ver a taxa de entrega.</small></div>
         <div class="co-field"><label for="co-cidade">Cidade / UF</label><input id="co-cidade" type="text" placeholder="Ex.: Fernandópolis / SP"></div>
         <div class="co-field"><label for="co-cep">CEP</label><input id="co-cep" type="text" placeholder="Ex.: 15600-000" inputmode="numeric" autocomplete="postal-code"></div>
       </div>
@@ -1435,12 +1435,61 @@ iniciarPixel();
       if(el){ el.style.display = (v === id) ? "" : "none"; }
     });
   }
+  /* ---- Taxa de entrega por bairro (mesma tabela da ADS Pizzaria) ---- */
+  function normalizarBairro(str){
+    return String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  }
+  function taxaEntregaBairro(bairroDigitado){
+    var raw = String(bairroDigitado || "").trim();
+    if(!raw){
+      return {fee:0, known:false, cleanNeighborhood:"", zoneLabel:"Informe o bairro", displayFee:"Informe o bairro"};
+    }
+    var m = raw.match(/R\$\s*(\d+)[,.](\d{2})/i);
+    var cleanName = raw.replace(/\s*\(R\$.*?\)/i, "").trim();
+    var key = normalizarBairro(cleanName);
+    var i;
+    if(m){
+      var feeVal = parseFloat(m[1] + "." + m[2]);
+      var zLabel = "Entrega Urbana";
+      if(feeVal <= 7){ zLabel = "Bairros Próximos / Central"; }
+      else if(feeVal <= 10){ zLabel = "Bairros Afastados / Periferia"; }
+      else { zLabel = "Chácaras / Condomínios / Área Rural"; }
+      return {fee:feeVal, known:true, cleanNeighborhood:cleanName, zoneLabel:zLabel, displayFee:"R$ " + feeVal.toFixed(2).replace(".", ",")};
+    }
+    if(key.indexOf("rural") !== -1 || key.indexOf("sitio") !== -1 || key.indexOf("fazenda") !== -1 || key.indexOf("rodovia") !== -1 || key.indexOf("estrada") !== -1 || key.indexOf("km") !== -1){
+      return {fee:20.00, known:true, cleanNeighborhood:cleanName, zoneLabel:"Área Rural / Trecho Afastado", displayFee:"R$ 20,00"};
+    }
+    if(key.indexOf("chacara") !== -1 || key.indexOf("condominio") !== -1 || key.indexOf("estancia") !== -1 || key.indexOf("recreio") !== -1){
+      var isFar = key.indexOf("afastad") !== -1 || key.indexOf("distant") !== -1 || key.indexOf("rural") !== -1;
+      var feeCh = isFar ? 20.00 : 15.00;
+      return {fee:feeCh, known:true, cleanNeighborhood:cleanName, zoneLabel:"Chácaras / Condomínios", displayFee:"R$ " + feeCh.toFixed(2).replace(".", ",")};
+    }
+    var tier6 = ["centro", "boa vista", "coester", "vila aparecida", "aparecida", "estacao"];
+    for(i = 0; i < tier6.length; i++){ if(key.indexOf(tier6[i]) !== -1){ return {fee:6.00, known:true, cleanNeighborhood:cleanName, zoneLabel:"Área Central / Próximo", displayFee:"R$ 6,00"}; } }
+    var tier7 = ["brasilandia", "higienopolis", "santa rita", "sta rita", "paulista", "conjunto", "habitacional", "cohab", "cecap"];
+    for(i = 0; i < tier7.length; i++){ if(key.indexOf(tier7[i]) !== -1){ return {fee:7.00, known:true, cleanNeighborhood:cleanName, zoneLabel:"Bairro Próximo", displayFee:"R$ 7,00"}; } }
+    var tier8 = ["paraiso", "america", "araguaia", "ipiranga", "bandeirantes", "europa", "alvorada"];
+    for(i = 0; i < tier8.length; i++){ if(key.indexOf(tier8[i]) !== -1){ return {fee:8.00, known:true, cleanNeighborhood:cleanName, zoneLabel:"Bairro Intermediário / Afastado", displayFee:"R$ 8,00"}; } }
+    var tier9 = ["universitario", "terra verde", "por do sol", "vista alegre", "bela vista"];
+    for(i = 0; i < tier9.length; i++){ if(key.indexOf(tier9[i]) !== -1){ return {fee:9.00, known:true, cleanNeighborhood:cleanName, zoneLabel:"Bairro Afastado", displayFee:"R$ 9,00"}; } }
+    var tier10 = ["residencial", "sao paulo", "periferia", "distante", "distrito", "industrial", "uidad", "eldorado"];
+    for(i = 0; i < tier10.length; i++){ if(key.indexOf(tier10[i]) !== -1){ return {fee:10.00, known:true, cleanNeighborhood:cleanName, zoneLabel:"Residencial Afastado / Periferia", displayFee:"R$ 10,00"}; } }
+    return {fee:8.00, known:true, cleanNeighborhood:cleanName, zoneLabel:"Faixa Urbana Fernandópolis", displayFee:"R$ 8,00"};
+  }
   function freteCents(){
     if(PEDIDO.entrega === "retirada"){ return 0; }
-    if(PEDIDO.entrega === "entrega"){ return Math.round((CONFIG.taxa_entrega_fernandopolis || 0) * 100); }
+    if(PEDIDO.entrega === "entrega"){
+      var info = taxaEntregaBairro(campo("co-bairro"));
+      return info.known ? Math.round(info.fee * 100) : null;
+    }
     return null; /* Correios: frete a combinar */
   }
   function freteTexto(){
+    if(PEDIDO.entrega === "entrega"){
+      var infoE = taxaEntregaBairro(campo("co-bairro"));
+      if(!infoE.known){ return "Informe o bairro"; }
+      return formatBRL(Math.round(infoE.fee * 100));
+    }
     var f = freteCents();
     if(f === null){ return "A combinar"; }
     return f === 0 ? "Grátis" : formatBRL(f);
@@ -1456,7 +1505,16 @@ iniciarPixel();
     if(elFrete){ elFrete.textContent = freteTexto(); }
     if(elTotal){ elTotal.textContent = frete === null ? formatBRL(sub) + " + frete" : formatBRL(sub + frete); }
     if(elEnd){ elEnd.style.display = (PEDIDO.entrega === "retirada") ? "none" : ""; }
-    if(elFern){ elFern.textContent = "Frete: " + (CONFIG.taxa_entrega_fernandopolis > 0 ? formatBRL(Math.round(CONFIG.taxa_entrega_fernandopolis * 100)) : "Grátis"); }
+    if(elFern){ elFern.textContent = "Frete por bairro: R$ 6,00 a R$ 20,00"; }
+    var elTaxa = document.getElementById("co-taxa-bairro");
+    if(elTaxa){
+      if(PEDIDO.entrega === "entrega"){
+        var infoTx = taxaEntregaBairro(campo("co-bairro"));
+        elTaxa.textContent = infoTx.known ? ("Taxa de entrega: " + infoTx.displayFee + " — " + infoTx.zoneLabel) : "Digite o bairro para ver a taxa de entrega.";
+      } else {
+        elTaxa.textContent = "Digite o bairro para ver a taxa de entrega.";
+      }
+    }
     var elInf = document.getElementById("co-infinitepay");
     if(elInf){ elInf.style.display = (PEDIDO.pagamento === "infinitepay") ? "" : "none"; }
   }
@@ -1481,7 +1539,8 @@ iniciarPixel();
       var rua = campo("co-rua"), bairro = campo("co-bairro"), cidade = campo("co-cidade"), cep = campo("co-cep");
       if(!rua || !bairro || !cidade){ mostrarErro("Preencha rua, bairro e cidade para a entrega."); return null; }
       if(PEDIDO.entrega === "correios" && !cep){ mostrarErro("Digite o CEP para o envio via Correios."); return null; }
-      endereco = rua + ", " + bairro + " — " + cidade + (cep ? " — CEP " + cep : "");
+      var bairroLimpo = taxaEntregaBairro(bairro).cleanNeighborhood || bairro;
+      endereco = rua + ", " + bairroLimpo + " — " + cidade + (cep ? " — CEP " + cep : "");
     }
     var itens = [];
     for(var k in CART){ var it = CART[k]; itens.push({nome:it.name, precoCents:it.priceCents, qty:it.qty}); }
@@ -1742,6 +1801,10 @@ iniciarPixel();
     if(!t || !t.name){ return; }
     if(t.name === "co-entrega"){ PEDIDO.entrega = t.value; atualizarCheckout(); }
     if(t.name === "co-pagamento"){ PEDIDO.pagamento = t.value; atualizarCheckout(); }
+  });
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if(t && t.id === "co-bairro"){ atualizarCheckout(); }
   });
   function render(rows){
     var grid = document.getElementById("products-grid");

@@ -350,7 +350,8 @@ iniciarPixel();
   .co-field input:focus{outline:2px solid var(--gold)}
   .co-radio{display:flex;gap:10px;flex-direction:column}
   .co-radio label{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;font-weight:600}
-  .co-radio input{margin-top:3px;accent-color:var(--gold);flex:none}
+  .co-radio input{width:auto;padding:0;border:none;background:none;margin-top:3px;accent-color:var(--gold);flex:none}
+  .co-radio label span{flex:1;min-width:0}
   .co-radio small{display:block;color:var(--muted);font-weight:400}
   .co-summary{border-top:1px solid var(--border);margin-top:6px;padding-top:12px}
   .co-row{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}

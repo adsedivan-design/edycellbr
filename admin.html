@@ -138,6 +138,7 @@
     <section id="aba-produtos" style="display:none">
       <h2>Produtos</h2>
       <p style="color:var(--muted)">Mude nome, preço, estoque, categoria e foto. O preço pode ser “99,90” ou “R$ 99,90”. Para tirar um produto da loja, apague a linha.</p>
+      <p><button class="btn" id="btn-salvar-produtos-topo" type="button">Salvar produtos no site</button></p>
       <div style="overflow-x:auto">
       <table>
         <thead><tr><th>Foto</th><th>Nome</th><th>Preço</th><th>Estoque</th><th>Categoria</th><th></th></tr></thead>
@@ -796,6 +797,7 @@ $("btn-aplicar-cores").addEventListener("click", aplicarCores);
 });
 $("btn-add-produto").addEventListener("click", function(){ PRODUTOS.push({nome:"", preco:"", estoque:null, categoria:"Acessórios", foto:""}); renderProdutos(); });
 $("btn-salvar-produtos").addEventListener("click", salvarProdutos);
+$("btn-salvar-produtos-topo").addEventListener("click", salvarProdutos);
 $("btn-add-categoria").addEventListener("click", function(){
   var nome = $("nova-categoria").value.trim();
   if(!nome){ msg("Escreva o nome da categoria.", true); return; }

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edycellbr.com.br/sitemap.xml

@@ -897,6 +897,7 @@ window.edycellTrack = function(evento, params){
 iniciarPixel();
 </script>
 <link rel="icon" href="icon-192.png">
+<link rel="shortcut icon" href="/favicon.ico">
 <style>
   :root{
     /* Paleta da loja — o admin troca estas cores quando quiser.
@@ -943,6 +944,17 @@ iniciarPixel();
     display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
   }
   .top-wa svg{width:18px;height:18px;fill:#062b14}
+  html{scroll-behavior:smooth}
+  .topnav{display:flex;align-items:center;gap:2px}
+  .topnav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 10px;border-radius:8px;white-space:nowrap}
+  .topnav a:hover{color:#fff;background:#1a1a1a}
+  section[id]{scroll-margin-top:120px}
+  @media (max-width:760px){
+    .topbar{flex-wrap:wrap;row-gap:4px}
+    .topnav{order:3;flex-basis:100%;overflow-x:auto;padding-bottom:6px}
+    .topnav a{padding:6px 10px}
+    section[id]{scroll-margin-top:130px}
+  }
 
   /* Hero */
   .hero{
@@ -1232,6 +1244,12 @@ iniciarPixel();
       <img src="fotos/logo.png" alt="EDY CELL BR">
       <span>EDY CELL <em>BR</em></span>
     </a>
+    <nav class="topnav">
+      <a href="#produtos">Produtos</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
     <a class="top-wa" href="https://wa.me/5517997472315" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
       WhatsApp

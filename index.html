@@ -1232,6 +1232,11 @@ iniciarPixel();
   .co-done p{color:var(--muted)}
   .cart-send{border:none;cursor:pointer;font-family:inherit}
 
+  /* upgrade-v2 visual+velocidade */
+  .card{transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(212,175,55,.18)}
+  .topnav a[href="printcopy.html"]{color:#111;background:linear-gradient(135deg,#ec4899,#f97316,#14b8a6);font-weight:800}
+  .destaque-novo{border:1px solid var(--gold)}
 </style>
 </head>
 <body>
@@ -1301,7 +1306,7 @@ iniciarPixel();
       <div class="services">
 
         <div class="card">
-          <img class="service-img" src="fotos/servico-conserto.jpg" alt="Conserto de celulares, tablets e notebooks" loading="lazy">
+          <img class="service-img" src="fotos/servico-conserto.jpg" alt="Conserto de celulares, tablets e notebooks" loading="lazy" decoding="async">
           <div class="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>
           </div>
@@ -1311,7 +1316,7 @@ iniciarPixel();
         </div>
 
         <div class="card">
-          <img class="service-img" src="fotos/servico-troca-tela-bateria.jpg" alt="Troca de tela e bateria" loading="lazy">
+          <img class="service-img" src="fotos/servico-troca-tela-bateria.jpg" alt="Troca de tela e bateria" loading="lazy" decoding="async">
           <div class="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9l2 2-2 2"/></svg>
           </div>
@@ -1321,7 +1326,7 @@ iniciarPixel();
         </div>
 
         <div class="card">
-          <img class="service-img" src="fotos/servico-transferencia-dados.jpg" alt="Transferência de dados" loading="lazy">
+          <img class="service-img" src="fotos/servico-transferencia-dados.jpg" alt="Transferência de dados" loading="lazy" decoding="async">
           <div class="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>
           </div>
@@ -1331,7 +1336,7 @@ iniciarPixel();
         </div>
 
         <div class="card">
-          <img class="service-img" src="fotos/servico-impressao-xerox.jpg" alt="Impressão, xerox e plastificação" loading="lazy">
+          <img class="service-img" src="fotos/servico-impressao-xerox.jpg" alt="Impressão, xerox e plastificação" loading="lazy" decoding="async">
           <div class="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
           </div>
@@ -1341,7 +1346,7 @@ iniciarPixel();
         </div>
 
         <div class="card">
-          <img class="service-img" src="fotos/servico-nomes-vinil.jpg" alt="Nomes personalizados em vinil" loading="lazy">
+          <img class="service-img" src="fotos/servico-nomes-vinil.jpg" alt="Nomes personalizados em vinil" loading="lazy" decoding="async">
           <div class="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4L12 22 2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
           </div>
@@ -1351,7 +1356,7 @@ iniciarPixel();
         </div>
 
         <div class="card">
-          <img class="service-img" src="fotos/servico-computadores.jpg" alt="Computadores" loading="lazy">
+          <img class="service-img" src="fotos/servico-computadores.jpg" alt="Computadores" loading="lazy" decoding="async">
           <div class="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M2 21h20"/></svg>
           </div>
@@ -1361,7 +1366,7 @@ iniciarPixel();
         </div>
 
         <div class="card">
-          <img class="service-img" src="fotos/servico-conserto-caixa-som.jpg" alt="Conserto de caixa de som" loading="lazy">
+          <img class="service-img" src="fotos/servico-conserto-caixa-som.jpg" alt="Conserto de caixa de som" loading="lazy" decoding="async">
           <div class="icon">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="11" rx="2"/><path d="M7 9V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"/><circle cx="12" cy="14.5" r="2.5"/></svg>
           </div>
@@ -1380,6 +1385,22 @@ iniciarPixel();
           <p>Placas e especiais: <strong style="color:var(--gold)">R$ 15,00 a R$ 30,00</strong></p>
           <a class="btn-order" href="conectores.html">Ver lista completa de modelos</a>
           <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20consultar%20modelos%20de%20conectores%20para%20lojistas" target="_blank" rel="noopener">Consultar modelos no WhatsApp</a>
+        </div>
+
+        <div class="card destaque-novo">
+          <img class="service-img" src="fotos/servico-nomes-vinil.jpg" alt="Print &amp; Copy - vinil personalizado" loading="lazy" decoding="async">
+          <h3>Print &amp; Copy</h3>
+          <p>Nome personalizado em vinil adesivo 120x20mm por <strong style="color:var(--gold)">R$ 12,00</strong> na Shopee e letras em vinil a partir de <strong style="color:var(--gold)">R$ 15,00</strong>.</p>
+          <a class="btn-order" href="printcopy.html">Ver produtos Print &amp; Copy</a>
+          <a class="btn-order" href="https://shopee.com.br/print.e.copy.store" target="_blank" rel="noopener">Comprar na Shopee</a>
+        </div>
+
+        <div class="card destaque-novo">
+          <img class="service-img" src="fotos/servico-impressao-xerox.jpg" alt="Convite digital personalizado" loading="lazy" decoding="async">
+          <h3>Convite Digital Personalizado</h3>
+          <p>Aniversário, casamento e chá, com nome, data, local e confirmação pelo WhatsApp por <strong style="color:var(--gold)">R$ 19,90</strong>.</p>
+          <a class="btn-order" href="https://go.hotmart.com/Y109179646L" target="_blank" rel="noopener">Pedir o convite digital</a>
+          <a class="btn-order" href="printcopy.html">Ver na Print &amp; Copy</a>
         </div>
 
       </div>
@@ -1605,7 +1626,7 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="3">
-          <img class="product-img" src="fotos/KMF4-C.jpg" alt="Microfone de Lapela Tipo-C Kaidi KMF4-C" loading="lazy">
+          <img class="product-img" src="fotos/KMF4-C.jpg" alt="Microfone de Lapela Tipo-C Kaidi KMF4-C" loading="lazy" decoding="async">
           <h3>Microfone de Lapela Tipo-C Kaidi KMF4-C</h3>
           <p class="price">R$ 73,90</p>
           <p class="stock low">Só 3 em estoque!</p>
@@ -1613,7 +1634,7 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="3">
-          <img class="product-img" src="fotos/KMF4-A.jpg" alt="Microfone de Lapela Lightning Kaidi KMF4-A" loading="lazy">
+          <img class="product-img" src="fotos/KMF4-A.jpg" alt="Microfone de Lapela Lightning Kaidi KMF4-A" loading="lazy" decoding="async">
           <h3>Microfone de Lapela Lightning Kaidi KMF4-A</h3>
           <p class="price">R$ 73,90</p>
           <p class="stock low">Só 3 em estoque!</p>
@@ -1621,7 +1642,7 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="10">
-          <img class="product-img" src="fotos/KD-26.jpg" alt="Cabo Tipo-C para Lightning PD 30W Kaidi KD-26 100cm" loading="lazy">
+          <img class="product-img" src="fotos/KD-26.jpg" alt="Cabo Tipo-C para Lightning PD 30W Kaidi KD-26 100cm" loading="lazy" decoding="async">
           <h3>Cabo Tipo-C para Lightning PD 30W Kaidi KD-26 100cm</h3>
           <p class="price">R$ 28,00</p>
           <p class="stock">Em estoque: 10 un.</p>
@@ -1629,7 +1650,7 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="10">
-          <img class="product-img" src="fotos/KD-27.jpg" alt="Cabo Tipo-C para Tipo-C Turbo PD 60W Kaidi KD-27 100cm" loading="lazy">
+          <img class="product-img" src="fotos/KD-27.jpg" alt="Cabo Tipo-C para Tipo-C Turbo PD 60W Kaidi KD-27 100cm" loading="lazy" decoding="async">
           <h3>Cabo Tipo-C para Tipo-C Turbo PD 60W Kaidi KD-27 100cm</h3>
           <p class="price">R$ 28,00</p>
           <p class="stock">Em estoque: 10 un.</p>
@@ -1637,7 +1658,7 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="10">
-          <img class="product-img" src="fotos/KD-108.jpg" alt="Carregador Turbo PD 20W Sem Cabo Kaidi KD-108" loading="lazy">
+          <img class="product-img" src="fotos/KD-108.jpg" alt="Carregador Turbo PD 20W Sem Cabo Kaidi KD-108" loading="lazy" decoding="async">
           <h3>Carregador Turbo PD 20W Sem Cabo Kaidi KD-108</h3>
           <p class="price">R$ 28,90</p>
           <p class="stock">Em estoque: 10 un.</p>
@@ -1645,7 +1666,7 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="10">
-          <img class="product-img" src="fotos/KD-308C.jpg" alt="Cabo USB para Tipo-C Kaidi KD-308C 100cm" loading="lazy">
+          <img class="product-img" src="fotos/KD-308C.jpg" alt="Cabo USB para Tipo-C Kaidi KD-308C 100cm" loading="lazy" decoding="async">
           <h3>Cabo USB para Tipo-C Kaidi KD-308C 100cm</h3>
           <p class="price">R$ 20,00</p>
           <p class="stock">Em estoque: 10 un.</p>
@@ -1653,7 +1674,7 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="10">
-          <img class="product-img" src="fotos/KD-308A.jpg" alt="Cabo USB para Lightning Kaidi KD-308A 100cm" loading="lazy">
+          <img class="product-img" src="fotos/KD-308A.jpg" alt="Cabo USB para Lightning Kaidi KD-308A 100cm" loading="lazy" decoding="async">
           <h3>Cabo USB para Lightning Kaidi KD-308A 100cm</h3>
           <p class="price">R$ 20,00</p>
           <p class="stock">Em estoque: 10 un.</p>
@@ -1661,14 +1682,14 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="2">
-          <img class="product-img" src="fotos/KD-955.jpg" alt="Powerbank 20.000mAh Kaidi KD-955" loading="lazy">
+          <img class="product-img" src="fotos/KD-955.jpg" alt="Powerbank 20.000mAh Kaidi KD-955" loading="lazy" decoding="async">
           <h3>Powerbank 20.000mAh Kaidi KD-955</h3>
           <p class="price">R$ 151,90</p>
           <p class="stock low">Só 2 em estoque!</p>
           <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Powerbank%2020.000mAh%20Kaidi%20KD-955%20-%20R%24%20151%2C90" target="_blank" rel="noopener">Pedir no WhatsApp</a>
         </div>
 
-        <div class="card product-card" data-stock="10">          <img class="product-img" src="fotos/CQ-1502CC.jpg" alt="Carregador GaN Turbo 35W 2 Saídas Tipo-C com Cabo Kaidi CQ-1502CC" loading="lazy">
+        <div class="card product-card" data-stock="10">          <img class="product-img" src="fotos/CQ-1502CC.jpg" alt="Carregador GaN Turbo 35W 2 Saídas Tipo-C com Cabo Kaidi CQ-1502CC" loading="lazy" decoding="async">
           <h3>Carregador GaN Turbo 35W 2 Saídas Tipo-C com Cabo Kaidi CQ-1502CC</h3>
           <p class="price">R$ 63,90</p>
           <p class="stock">Em estoque: 10 un.</p>
@@ -1676,7 +1697,7 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="5">
-          <img class="product-img" src="fotos/KD-667CL.jpg" alt="Carregador Saída Tipo-C para Lightning 45W Kaidi KD-667CL" loading="lazy">
+          <img class="product-img" src="fotos/KD-667CL.jpg" alt="Carregador Saída Tipo-C para Lightning 45W Kaidi KD-667CL" loading="lazy" decoding="async">
           <h3>Carregador Saída Tipo-C para Lightning 45W Kaidi KD-667CL</h3>
           <p class="price">R$ 63,90</p>
           <p class="stock">Em estoque: 5 un.</p>
@@ -1684,7 +1705,7 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="10">
-          <img class="product-img" src="fotos/KD-727.jpg" alt="Fone de Ouvido P2 com Microfone Kaidi KD-727" loading="lazy">
+          <img class="product-img" src="fotos/KD-727.jpg" alt="Fone de Ouvido P2 com Microfone Kaidi KD-727" loading="lazy" decoding="async">
           <h3>Fone de Ouvido P2 com Microfone Kaidi KD-727</h3>
           <p class="price">R$ 20,00</p>
           <p class="stock">Em estoque: 10 un.</p>
@@ -1692,13 +1713,13 @@ iniciarPixel();
         </div>
 
         <div class="card product-card" data-stock="10">
-          <img class="product-img" src="fotos/KD-729.jpg" alt="Fone de Ouvido Tipo-C com Microfone Kaidi KD-729" loading="lazy">
+          <img class="product-img" src="fotos/KD-729.jpg" alt="Fone de Ouvido Tipo-C com Microfone Kaidi KD-729" loading="lazy" decoding="async">
           <h3>Fone de Ouvido Tipo-C com Microfone Kaidi KD-729</h3>
           <p class="price">R$ 30,00</p>
           <p class="stock">Em estoque: 10 un.</p>
           <a class="btn-order" href="https://wa.me/5517997472315?text=Ol%C3%A1%21%20Quero%20comprar%3A%20Fone%20de%20Ouvido%20Tipo-C%20com%20Microfone%20Kaidi%20KD-729%20-%20R%24%2030%2C00" target="_blank" rel="noopener">Pedir no WhatsApp</a>
         </div>
-        <div class="card product-card" data-stock="5">          <img class="product-img" src="fotos/KD-692CL.jpg" alt="Carregador Turbo GaN 45W Tipo-C para Lightning com Cabo Kaidi KD-692CL" loading="lazy">
+        <div class="card product-card" data-stock="5">          <img class="product-img" src="fotos/KD-692CL.jpg" alt="Carregador Turbo GaN 45W Tipo-C para Lightning com Cabo Kaidi KD-692CL" loading="lazy" decoding="async">
           <h3>Carregador Turbo GaN 45W Tipo-C para Lightning com Cabo Kaidi KD-692CL</h3>
           <p class="price">R$ 70,90</p>
           <p class="stock">Em estoque: 5 un.</p>
@@ -2001,7 +2022,7 @@ iniciarPixel();
     var msg = "Olá! Quero comprar: " + name + " - " + priceText;
     var code = codeOf(name);
     var imgSrc = p.foto || p.imgEstatica || (code && PHOTOS[code]) || "";
-    var img = imgSrc ? '<img class="product-img" src="' + esc(imgSrc) + '" alt="' + esc(name) + '" loading="lazy">' : "";
+    var img = imgSrc ? '<img class="product-img" src="' + esc(imgSrc) + '" alt="' + esc(name) + '" loading="lazy" decoding="async">' : "";
     var qty = p.estoque;
     var stock = stockHtml(qty);
     var btn = (qty === 0) ? "" : '<a class="btn-order" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Pedir no WhatsApp</a>';

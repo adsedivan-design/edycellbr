@@ -32,4 +32,8 @@
     <loc>https://edycellbr.com.br/#contato</loc>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://edycellbr.com.br/printcopy.html</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>
